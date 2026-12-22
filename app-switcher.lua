@@ -2,9 +2,10 @@ print("Loading AppLauncher")
 
 local appLauncher = hs.loadSpoon("AppLauncher") or error("AppLauncher spoon could not be loaded.")
 local mappings = {
-	A = "Arc Canary",
+	-- A = "Alacittty",
 	-- B = "Google Chrome",
-	C = "Claude",
+	-- C = "Claude",
+	C = "Visual Studio Code",
 	D = "/Applications/Dia.app/Contents/MacOS/Dia",
 	F = "Finder",
 	I = "Raycast",
@@ -16,7 +17,6 @@ local mappings = {
 	-- T = "Alacritty",
 	-- T = "WezTerm",
 	T = "Ghostty",
-	V = "Visual Studio Code",
 	X = "Xcode",
 	Z = "Zoom.us",
 }

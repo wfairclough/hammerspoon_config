@@ -109,6 +109,32 @@ end)
 -- TheAppWatcher = hs.application.watcher.new(function(name,event, app) Appwatch(name,event,app) end)
 -- TheAppWatcher:start()
 
+-- Paste-as-typing: types out clipboard contents character by character
+-- Bind to Ctrl+Cmd+V (change the hotkey to whatever you like)
+
+hs.hotkey.bind({ "ctrl", "alt", "cmd" }, "v", function()
+	local text = hs.pasteboard.getContents()
+	if not text then
+		hs.alert.show("Clipboard is empty")
+		return
+	end
+
+	local delay = 0.03 -- seconds between keystrokes (adjust to taste)
+
+	for i = 1, #text do
+		hs.timer.doAfter(delay * (i - 1), function()
+			local char = text:sub(i, i)
+			if char == "\n" then
+				hs.eventtap.keyStroke({}, "return", 0)
+			elseif char == "\t" then
+				hs.eventtap.keyStroke({}, "tab", 0)
+			else
+				hs.eventtap.keyStrokes(char)
+			end
+		end)
+	end
+end)
+
 -- INIT
 
 require("alacritty")
